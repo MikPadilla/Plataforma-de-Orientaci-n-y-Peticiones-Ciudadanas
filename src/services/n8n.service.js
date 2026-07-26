@@ -1,6 +1,6 @@
 async function enviarPeticionAN8n(datos) {
-  const webhookUrl = process.env.N8N_WEBHOOK_PETICION;
-  const sharedSecret = process.env.N8N_SHARED_SECRET;
+  const webhookUrl = (process.env.N8N_WEBHOOK_PETICION || "").trim().replace(/\s+/g, "");
+  const sharedSecret = (process.env.N8N_SHARED_SECRET || "").trim();
 
   if (!webhookUrl) {
     return {
@@ -21,7 +21,8 @@ async function enviarPeticionAN8n(datos) {
   });
 
   if (!response.ok) {
-    throw new Error(`Error al conectar con n8n: ${response.status}`);
+    const detalle = await response.text().catch(() => "");
+    throw new Error(`Error al conectar con n8n: ${response.status}${detalle ? ` - ${detalle}` : ""}`);
   }
 
   return response.json();

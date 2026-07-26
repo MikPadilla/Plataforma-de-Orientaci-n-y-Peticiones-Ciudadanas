@@ -1,5 +1,4 @@
 # Variables de entorno y secretos
-.env.example
 .env
 *.env
 
@@ -21,3 +20,8 @@ tmp/*
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+credentials.json
+google-credentials.json
+service-account.json
+*.credentials.json
