@@ -1,67 +1,332 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 20px;
-  line-height: 1.5;
-  background: #f7f7f7;
+/* ===========================
+   ESTILO GENERAL
+=========================== */
+
+:root {
+  --bg: #f6f7fb;
+  --card: rgba(255,255,255,0.92);
+
+  --primary: #7c8cff;
+  --primary-hover: #6977eb;
+
+  --text: #2d3748;
+  --text-light: #64748b;
+
+  --border: #e6e9f2;
+
+  --success-bg: #edfdf5;
+  --success-border: #86efac;
+
+  --warning-bg: #fff8e6;
+  --warning-border: #f4c96b;
+
+  --table-header: #f7f8fc;
+
+  --shadow:
+    0 8px 30px rgba(30,41,59,.08);
+
+  --radius: 16px;
 }
 
-main {
-  max-width: 900px;
-  margin: auto;
-  background: white;
-  padding: 24px;
-  border-radius: 10px;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-label {
-  display: block;
-  margin-top: 14px;
-  font-weight: bold;
+body{
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  background:
+    linear-gradient(135deg,#fef6ff 0%,#f4f8ff 45%,#eefaf7 100%);
+  color:var(--text);
+  line-height:1.6;
+  padding:40px 20px;
 }
+
+/* ===========================
+   CONTENEDOR
+=========================== */
+
+main{
+  max-width:900px;
+  margin:auto;
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:22px;
+  padding:36px;
+  box-shadow:var(--shadow);
+}
+
+/* ===========================
+   TEXTOS
+=========================== */
+
+h1,
+h2,
+h3{
+  color:#24324b;
+  margin-bottom:16px;
+}
+
+label{
+  display:block;
+  margin-top:18px;
+  margin-bottom:4px;
+  font-weight:600;
+  color:#42526b;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
 
 input,
 select,
-textarea,
-button {
-  width: 100%;
-  padding: 10px;
-  margin-top: 6px;
-  box-sizing: border-box;
+textarea{
+  width:100%;
+  padding:12px 14px;
+  margin-top:6px;
+
+  border:1px solid var(--border);
+  border-radius:12px;
+
+  background:#fcfcff;
+
+  font-size:15px;
+
+  transition:.25s;
 }
 
-button {
-  margin-top: 20px;
-  cursor: pointer;
+textarea{
+  min-height:120px;
+  resize:vertical;
 }
 
-pre {
-  background: #f0f0f0;
-  padding: 16px;
-  white-space: pre-wrap;
+input:hover,
+select:hover,
+textarea:hover{
+  border-color:#cfd6ec;
 }
 
-.aviso {
-  padding: 12px;
-  background: #fff4d6;
-  border-left: 4px solid #c58b00;
+input:focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(124,140,255,.15);
+  background:white;
 }
 
-.checkbox {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-weight: normal;
+/* ===========================
+   BOTÓN
+=========================== */
+
+button{
+  width:100%;
+  padding:14px;
+
+  margin-top:24px;
+
+  border:none;
+  border-radius:14px;
+
+  background:linear-gradient(135deg,#8ea4ff,#7c8cff);
+
+  color:white;
+  font-size:15px;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.25s;
 }
 
-.checkbox input {
-  width: auto;
+button:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,#7c8cff,#6d79ea);
+  box-shadow:0 10px 25px rgba(124,140,255,.35);
 }
 
-#resultadoBackend {
-  padding: 12px;
-  background: #eef7ff;
-  border: 1px solid #b6dcff;
-  border-radius: 6px;
-  margin-top: 10px;
+button:active{
+  transform:scale(.98);
+}
+
+/* ===========================
+   PRE
+=========================== */
+
+pre{
+  margin-top:14px;
+  padding:18px;
+
+  background:#f8faff;
+
+  border:1px solid #e6eefc;
+  border-radius:12px;
+
+  overflow:auto;
+  white-space:pre-wrap;
+
+  font-size:14px;
+}
+
+/* ===========================
+   AVISO
+=========================== */
+
+.aviso{
+  margin:18px 0;
+  padding:16px;
+
+  background:var(--warning-bg);
+
+  border-left:5px solid var(--warning-border);
+
+  border-radius:12px;
+}
+
+/* ===========================
+   CHECKBOX
+=========================== */
+
+.checkbox{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+
+  font-weight:500;
+  color:var(--text-light);
+}
+
+.checkbox input{
+  width:auto;
+  transform:scale(1.2);
+}
+
+/* ===========================
+   RESULTADO
+=========================== */
+
+#resultadoBackend{
+  margin-top:18px;
+  padding:18px;
+
+  background:var(--success-bg);
+
+  border:1px solid var(--success-border);
+
+  border-radius:14px;
+
+  animation:fade .3s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ===========================
+   TABLA
+=========================== */
+
+table{
+  width:100%;
+  margin-top:18px;
+
+  border-collapse:separate;
+  border-spacing:0;
+
+  overflow:hidden;
+
+  border-radius:14px;
+  border:1px solid var(--border);
+
+  background:white;
+
+  font-size:14px;
+}
+
+th,
+td{
+  padding:14px;
+  text-align:left;
+  vertical-align:top;
+}
+
+th{
+  background:var(--table-header);
+  color:#475569;
+  font-weight:600;
+}
+
+tr:nth-child(even){
+  background:#fbfcfe;
+}
+
+tr:hover{
+  background:#f2f6ff;
+}
+
+/* ===========================
+   ESTADOS
+=========================== */
+
+.estado{
+  font-weight:700;
+  color:#5a67d8;
+}
+
+.sin-documento{
+  color:#94a3b8;
+  font-style:italic;
+}
+
+/* ===========================
+   SCROLL
+=========================== */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#edf2f7;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#cbd5e1;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#94a3b8;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:700px){
+
+  body{
+    padding:20px 12px;
+  }
+
+  main{
+    padding:22px;
+    border-radius:18px;
+  }
+
+  table{
+    font-size:13px;
+  }
+
 }

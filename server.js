@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 3000;
 const APP_NAME =
   process.env.APP_NAME || "Plataforma de Orientación y Peticiones Ciudadanas";
 const APP_ENV = process.env.APP_ENV || "development";
+const dashboardRoutes = require("./src/routes/dashboard.routes");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -56,6 +57,9 @@ app.get("/estado", (req, res) => {
     mensaje: "Base del proyecto creada correctamente"
   });
 });
+
+app.use("/api/dashboard", dashboardRoutes);
+
 
 app.use((req, res) => {
   res.status(404).json({
