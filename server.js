@@ -13,7 +13,16 @@ const APP_ENV = process.env.APP_ENV || "development";
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(
+  express.static(path.join(__dirname, "public"), {
+    etag: false,
+    setHeaders: (res, path) => {
+      if (path.endsWith(".js") || path.endsWith(".css") || path.endsWith(".html")) {
+        res.setHeader("Cache-Control", "no-store");
+      }
+    }
+  })
+);
 
 app.use("/api/peticiones", peticionesRoutes);
 

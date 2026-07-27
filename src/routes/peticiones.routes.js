@@ -57,9 +57,12 @@ router.post("/generar", async (req, res) => {
   } catch (error) {
     console.error("Error al generar petición:", error.message);
 
-    return res.status(500).json({
+    const errorDetalle = process.env.APP_ENV === "development" ? error.stack : undefined;
+
+    return res.status(502).json({
       ok: false,
-      mensaje: "No fue posible generar la petición en este momento."
+      mensaje: error.message || "No fue posible generar la petición en este momento.",
+      ...(errorDetalle ? { detalle: errorDetalle } : {})
     });
   }
 });

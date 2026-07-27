@@ -20,12 +20,22 @@ async function enviarPeticionAN8n(datos) {
     body: JSON.stringify(datos)
   });
 
+  const text = await response.text().catch(() => "");
+
   if (!response.ok) {
-    const detalle = await response.text().catch(() => "");
-    throw new Error(`Error al conectar con n8n: ${response.status}${detalle ? ` - ${detalle}` : ""}`);
+    const detalle = text || "Sin cuerpo de respuesta.";
+    throw new Error(`n8n devolvió ${response.status}: ${detalle}`);
   }
 
-  return response.json();
+  if (!text) {
+    throw new Error("n8n devolvió una respuesta vacía al intentar generar la petición.");
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`Respuesta de n8n no es JSON válido: ${error.message}. Contenido: ${text}`);
+  }
 }
 
 module.exports = {

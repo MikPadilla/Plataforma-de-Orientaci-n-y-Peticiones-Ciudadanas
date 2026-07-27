@@ -110,6 +110,24 @@ async function copiarBorrador() {
   alert("Borrador copiado al portapapeles.");
 }
 
+async function parseBackendResponse(response) {
+  const text = await response.text();
+
+  if (!text) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    console.error("Error parsing backend JSON:", error.message, text);
+    return {
+      parseError: error.message,
+      rawText: text
+    };
+  }
+}
+
 async function enviarAlBackend(event) {
   event.preventDefault();
 
@@ -133,10 +151,17 @@ async function enviarAlBackend(event) {
       body: JSON.stringify(datos)
     });
 
-    const data = await response.json();
+    const data = await parseBackendResponse(response);
 
     if (!response.ok) {
-      resultado.textContent = data.mensaje || "Ocurrió un error al generar la petición.";
+      resultado.textContent =
+        (data && (data.mensaje || data.error)) ||
+        `Ocurrió un error al generar la petición. Código ${response.status}`;
+      return;
+    }
+
+    if (!data) {
+      resultado.textContent = "Respuesta inválida del servidor: no se recibió JSON.";
       return;
     }
 
