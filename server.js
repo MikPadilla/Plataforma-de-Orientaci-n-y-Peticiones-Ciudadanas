@@ -4,6 +4,8 @@ const express = require("express");
 const path = require("path");
 const peticionesRoutes = require("./src/routes/peticiones.routes");
 
+const authRoutes = require("./src/routes/auth.routes");
+
 const app = express();
 
 const PORT = process.env.PORT || 3000;
@@ -25,16 +27,20 @@ app.use(
 );
 
 app.use("/api/peticiones", peticionesRoutes);
-
+app.use("/api/auth", authRoutes);
 
 app.get("/", (req, res) => {
   res.send(`
     <h1>${APP_NAME}</h1>
+    <p>
+      <img src="./imagenes/logo.webp" alt="Logo de la aplicación" width="200">
+    </p>
     <p>Proyecto final - Módulo 5</p>
     <p>Estado: aplicación base activa</p>
     <ul>
       <li><a href="/estado">Ver estado</a></li>
       <li><a href="/peticion.html">Formulario de petición - Próxima clase</a></li>
+      <li><a href="/login.html">Iniciar sesión</a></li>
     </ul>
   `);
 });
